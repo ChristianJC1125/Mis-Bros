@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mis bros: Yes & Annie 💙🌺</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* Fondo Negro Espacial (Galaxia) */
+  body {
+    font-family: 'Segoe UI', 'Comic Sans MS', sans-serif;
+    background: radial-gradient(circle at 50% 50%, #111 0%, #000 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #fff;
+    transition: background 0.5s ease;
+  }
+
+  /* Fondo especial para Annie (Galaxia con un toque rosado) */
+  body.annie-theme {
+    background: radial-gradient(circle at 50% 50%, #2a0a1a 0%, #000 100%);
+    color: #fff;
+  }
+  
+  body.annie-theme .card { background: rgba(255, 255, 255, 0.1); border-color: #f48fb1; color: #fff; }
+  body.annie-theme .card h2 { color: #f48fb1; text-shadow: 2px 2px 0 #000; }
+  body.annie-theme .card p { color: #fce4ec; }
+  body.annie-theme .title { color: #f48fb1; text-shadow: 3px 3px 0 #000, 0 0 25px #f48fb1; }
+  body.annie-theme .subtitle { color: #f8bbd0; }
+  body.annie-theme .reason-item { background: rgba(255, 255, 255, 0.05); border-left-color: #f48fb1; color: #fff; }
+  body.annie-theme .footer { color: #f8bbd0; }
+  body.annie-theme .menu-lateral { background: #111; border-left-color: #f48fb1; }
+  body.annie-theme .menu-lateral h3, body.annie-theme .menu-lateral button { color: #f8bbd0; border-color: #f48fb1; }
+  body.annie-theme .menu-lateral button:hover, body.annie-theme .menu-lateral button.active { background: #f48fb1; color: #111; }
+
+  /* Estrellas de fondo y Constelaciones */
+  .stars-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); box-shadow: 0 0 10px #fff; }
+  }
+
+  /* Estrellas Fugaces */
+  .shooting-star {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(-45deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+    border-radius: 999px;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 1));
+    animation: tail 3000ms ease-in-out infinite, shooting 3000ms ease-in-out infinite;
+  }
+  @keyframes tail {
+    0% { width: 0; }
+    30% { width: 100px; }
+    100% { width: 0; }
+  }
+  @keyframes shooting {
+    0% { transform: translateX(0) translateY(0); }
+    100% { transform: translateX(300px) translateY(300px); }
+  }
+
+  /* Botón Hamburguesa */
+  .hamburger-btn {
+    position: fixed;
+    top: 20px; right: 20px; z-index: 100;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #fff;
+    border-radius: 50%;
+    width: 50px; height: 50px;
+    cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s;
+  }
+  .hamburger-btn span {
+    display: block; width: 25px; height: 3px;
+    background: #fff; border-radius: 3px; transition: 0.3s;
+  }
+  .hamburger-btn:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.1); }
+  body.annie-theme .hamburger-btn { border-color: #f48fb1; }
+  body.annie-theme .hamburger-btn span { background: #f48fb1; }
+
+  /* Menú Lateral */
+  .menu-lateral {
+    position: fixed;
+    top: 0; right: -300px;
+    width: 300px; height: 100vh;
+    background: #0a0a0a;
+    border-left: 3px solid #fff;
+    padding: 80px 20px 20px;
+    z-index: 99;
+    transition: right 0.4s ease;
+    display: flex; flex-direction: column; gap: 15px;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.8);
+  }
+  .menu-lateral.abierto { right: 0; }
+  .menu-lateral h3 { color: #fff; text-align: center; margin-bottom: 20px; font-size: 1.3rem; }
+  .menu-lateral button {
+    background: transparent; color: #fff;
+    border: 2px solid #555;
+    padding: 15px; border-radius: 15px;
+    font-size: 1.1rem; font-family: inherit;
+    cursor: pointer; transition: 0.3s; text-align: left;
+  }
+  .menu-lateral button:hover { background: #fff; color: #000; transform: translateX(-5px); }
+  .menu-lateral button.active { background: #fff; color: #000; }
+
+  .container {
+    position: relative; z-index: 2;
+    max-width: 950px; margin: 0 auto;
+    padding: 80px 20px 40px;
+  }
+
+  /* Páginas */
+  .pagina { display: none; animation: fadeIn 0.8s ease; }
+  .pagina.activa { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Header */
+  .header { text-align: center; padding: 30px 20px; }
+  
+  /* Títulos */
+  .title { font-size: 2.5rem; color: #fff; text-shadow: 3px 3px 0 #000, 0 0 25px #fff; margin: 20px 0 10px; line-height: 1.3; }
+  .subtitle { font-size: 1.2rem; color: #ccc; opacity: 0.95; }
+
+  /* Tarjetas */
+  .card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px; padding: 35px 30px; margin: 30px 0;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+  }
+  .card h2 { color: #fff; text-align: center; font-size: 1.6rem; margin-bottom: 20px; text-shadow: 2px 2px 0 #000; }
+  .card p { font-size: 1.1rem; line-height: 1.8; color: #eee; margin-bottom: 15px; text-align: center; }
+
+  /* Razones */
+  .reasons { display: grid; gap: 15px; margin-top: 20px; }
+  .reason-item { background: rgba(255, 255, 255, 0.03); border-left: 5px solid #fff; border-radius: 15px; padding: 16px 22px; font-size: 1.05rem; line-height: 1.6; transition: 0.3s; color: #eee; }
+  .reason-item:hover { transform: translateX(8px); background: rgba(255, 255, 255, 0.1); }
+  .reason-item span.emoji { font-size: 1.4rem; margin-right: 10px; }
+
+  /* Carta Yes */
+  .letter {
+    background: #fffaf6; color: #3a1520;
+    border-radius: 20px; padding: 60px 55px;
+    margin: 45px 0; box-shadow: 0 12px 45px rgba(0, 0, 0, 0.4);
+    position: relative; line-height: 1.95; font-size: 1.06rem;
+    border: 3px dashed #8a1f3d; overflow: hidden;
+  }
+  .letter::before { content: "💌"; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 2.5rem; background: #fffaf6; padding: 5px 15px; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.25); z-index: 10; }
+  
+  .letter-stitch { position: absolute; width: 100px; height: 100px; opacity: 0.3; pointer-events: none; z-index: 1; }
+  .letter-stitch img { width: 100%; height: 100%; object-fit: contain; }
+  .stitch-tl { top: 15px; left: 15px; transform: rotate(-15deg); }
+  .stitch-tr { top: 15px; right: 15px; transform: rotate(15deg) scaleX(-1); }
+  .stitch-bl { bottom: 15px; left: 15px; transform: rotate(15deg) scaleY(-1); }
+  .stitch-br { bottom: 15px; right: 15px; transform: rotate(-15deg) scale(-1, -1); }
+
+  .letter h2 { color: #6b1230; text-align: center; font-size: 1.8rem; margin-bottom: 30px; position: relative; z-index: 2; }
+  .letter p { margin-bottom: 18px; color: #4a1c28; text-align: justify; position: relative; z-index: 2; }
+  .letter .highlight { background: linear-gradient(transparent 60%, #f7c9d6 60%); font-weight: bold; color: #6b1230; }
+  .letter .signature { text-align: right; font-style: italic; margin-top: 35px; color: #6b1230; font-size: 1.15rem; font-weight: bold; position: relative; z-index: 2; }
+
+  /* Cita de la canción */
+  .cita-cancion {
+    background: #f7e5ea; border-left: 5px solid #8a1f3d; 
+    padding: 20px; margin: 25px 0; border-radius: 10px; 
+    font-style: italic; text-align: center; font-size: 1.1rem; 
+    color: #4a1c28; position: relative; z-index: 2;
+  }
+
+  /* Carta Annie (Floral) */
+  .letter-annie {
+    background: #fff0f5; color: #4a1524;
+    border-radius: 20px; padding: 60px 55px;
+    margin: 45px 0; box-shadow: 0 12px 45px rgba(0, 0, 0, 0.2);
+    position: relative; line-height: 1.95; font-size: 1.06rem;
+    border: 4px dotted #f48fb1; overflow: hidden;
+    background-image: radial-gradient(#f8bbd0 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .letter-annie::before { content: "🌸"; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 2.5rem; background: #fff0f5; padding: 5px 15px; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); z-index: 10; }
+  
+  .flower-corner { position: absolute; font-size: 3rem; opacity: 0.4; pointer-events: none; z-index: 1; }
+  .fc-tl { top: 10px; left: 10px; transform: rotate(-20deg); }
+  .fc-tr { top: 10px; right: 10px; transform: rotate(20deg); }
+  .fc-bl { bottom: 10px; left: 10px; transform: rotate(20deg); }
+  .fc-br { bottom: 10px; right: 10px; transform: rotate(-20deg); }
+
+  .letter-annie h2 { color: #880e4f; text-align: center; font-size: 1.8rem; margin-bottom: 30px; position: relative; z-index: 2; font-family: 'Georgia', serif; }
+  .letter-annie p { margin-bottom: 18px; color: #4a1524; text-align: justify; position: relative; z-index: 2; font-family: 'Georgia', serif; }
+  .letter-annie .highlight { background: linear-gradient(transparent 60%, #f8bbd0 60%); font-weight: bold; color: #880e4f; }
+  .letter-annie .signature { text-align: right; font-style: italic; margin-top: 35px; color: #880e4f; font-size: 1.15rem; font-weight: bold; position: relative; z-index: 2; font-family: 'Georgia', serif; }
+
+  /* Botón Sorpresa */
+  .surprise-section { text-align: center; margin: 40px 0; }
+  .btn-surprise { background: #fff; color: #000; border: 2px solid #fff; padding: 18px 42px; font-size: 1.15rem; font-family: inherit; border-radius: 50px; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,0.4); transition: 0.3s; font-weight: bold; }
+  .btn-surprise:hover { transform: scale(1.07); box-shadow: 0 12px 32px rgba(255,255,255,0.2); background: #eee; }
+  body.annie-theme .btn-surprise { background: #f48fb1; border-color: #f48fb1; color: #111; }
+  
+  .hidden-message { display: none; margin-top: 30px; padding: 30px; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 20px; font-size: 1.15rem; line-height: 1.8; color: #fff; }
+  body.annie-theme .hidden-message { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: #f48fb1; }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+  .hidden-message.show { display: block; animation: popIn 0.6s ease; }
+
+  /* Footer */
+  .footer { text-align: center; padding: 30px 20px; color: #888; font-size: 0.95rem; opacity: 0.9; }
+
+  /* --- ESTILOS DE CONTRASEÑA --- */
+  .lock-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    margin: 50px auto;
+    max-width: 500px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+  .lock-screen h2 { font-size: 2rem; color: #fff; margin-bottom: 10px; }
+  .lock-screen p { color: #ccc; margin-bottom: 30px; font-size: 1.1rem; }
+  .lock-input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #555;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    text-align: center;
+    outline: none;
+    transition: 0.3s;
+  }
+  .lock-input:focus { border-color: #fff; box-shadow: 0 0 15px rgba(255, 255, 255, 0.3); }
+  .lock-btn {
+    padding: 15px 40px;
+    border-radius: 30px;
+    border: none;
+    background: #fff;
+    color: #000;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .lock-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+  .lock-error { color: #ff6b6b; margin-top: 15px; font-weight: bold; min-height: 20px; }
+
+  /* Estilos específicos del candado para Annie */
+  body.annie-theme .lock-screen { border-color: #f48fb1; background: rgba(244, 143, 177, 0.1); }
+  body.annie-theme .lock-screen h2 { color: #f48fb1; }
+  body.annie-theme .lock-input:focus { border-color: #f48fb1; box-shadow: 0 0 15px rgba(244, 143, 177, 0.3); }
+  body.annie-theme .lock-btn { background: #f48fb1; color: #111; }
+
+  /* Media Queries */
+  @media (max-width: 600px) {
+    .title { font-size: 1.8rem; }
+    .card { padding: 25px 18px; }
+    .letter, .letter-annie { padding: 45px 22px; font-size: 1rem; }
+    .letter-stitch { width: 70px; height: 70px; opacity: 0.2; }
+    .container { padding-top: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="ENTRE TÚ Y YO - Tito Double P (Video Oficial).mp3" type="audio/mpeg">
+</audio>
+
+<!-- Botón Hamburguesa -->
+<button class="hamburger-btn" onclick="toggleMenu()">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- Menú Lateral -->
+<div class="menu-lateral" id="menuLateral">
+  <h3>Selecciona una opción</h3>
+  <button id="btn-inicio" class="active" onclick="cambiarPagina('inicio')">🏠 Mensaje General</button>
+  <button id="btn-yes" onclick="cambiarPagina('yes')">💙 Carta para Yes</button>
+  <button id="btn-annie" onclick="cambiarPagina('annie')">🌸 Carta para Annie</button>
+</div>
+
+<!-- Contenedor de Estrellas y Galaxia -->
+<div class="stars-container" id="stars"></div>
+
+<div class="container">
+
+  <div id="pagina-inicio" class="pagina activa">
+    <div class="header">
+      <h1 class="title">Para mis bros del alma ✨</h1>
+      <p class="subtitle">Un mensaje para Yes & Annie</p>
+    </div>
+
+    <div class="card">
+      <h2>✨ Mensaje Motivacional para mis dos bros ✨</h2>
+      <p>
+        A veces la vida nos pone pruebas, nos separa y nos cambia los planes. Pero lo más bonito de todo 
+        es que en el camino encontramos personas que marcan nuestra vida para siempre. Ustedes dos son 
+        de esas personas que llegan para quedarse en el corazón, sin importar la distancia ni el tiempo.
+      </p>
+      <p>
+        Quiero que sepan que <strong>son mujeres increíbles</strong>, fuertes, valientes, con un corazón 
+        enorme y una luz que no se apaga. No importa lo que pase, no se rindan. Sigan adelante, brillen 
+        con luz propia y recuerden siempre lo mucho que valen, porque el mundo es un lugar mejor con 
+        ustedes en él.
+      </p>
+      <p style="margin-top:20px; font-size: 1.2rem; font-weight: bold; color: #fff;">
+        ¡Ohana significa familia, y la familia no se abandona! 🌺
+      </p>
+    </div>
+  </div>
+
+  <div id="pagina-yes" class="pagina">
+    <div id="lock-yes" class="lock-screen">
+      <h2>🔒 Carta Privada</h2>
+      <p>Esta carta es especialmente para Yes.</p>
+      <input type="password" id="pass-yes" class="lock-input" placeholder="Escribe la contraseña...">
+      <button class="lock-btn" onclick="desbloquear('yes')">Desbloquear</button>
+      <div id="error-yes" class="lock-error"></div>
+    </div>
+
+    <!-- Contenido de la Carta de Yes (Oculto inicialmente) -->
+    <div id="contenido-yes" style="display: none;">
+      <div class="header">
+        <h1 class="title">Para mi Yes 💙</h1>
+        <p class="subtitle">Una despedida... pero no un adiós ✨</p>
+      </div>
+
+      <div class="card">
+        <h2>🌺 Querida Yes 🌺</h2>
+        <p>Aunque me vaya de aquí, quiero que sepas que <strong>siempre estaré contigo</strong>.</p>
+      </div>
+
+      <div class="card">
+        <h2>💙 Mensajes que quiero que lleves siempre contigo 💙</h2>
+        <div class="reasons">
+          <div class="reason-item"><span class="emoji">🌟</span> <strong>Nunca te rindas.</strong> Eres más fuerte de lo que crees y capaz de lograr todo lo que te propongas.</div>
+          <div class="reason-item"><span class="emoji">👑</span> <strong>Eres una mujer increíble.</strong> Tu valentía, tu sonrisa y tu corazón noble te hacen única.</div>
+          <div class="reason-item"><span class="emoji">💎</span> <strong>Valórate como te mereces.</strong> Eres una mujer que vale muchísimo, no lo olvides jamás.</div>
+          <div class="reason-item"><span class="emoji">🤝</span> <strong>Cuenta conmigo siempre.</strong> Para lo bueno, para lo malo, para reír o para llorar. Aquí estaré.</div>
+          <div class="reason-item"><span class="emoji">🌺</span> <strong>Eres familia (Ohana).</strong> Y la familia no se abandona. Estés donde estés, siempre te llevo conmigo.</div>
+          <div class="reason-item"><span class="emoji">🌙</span> <strong>Brillas con luz propia.</strong> No necesitas que nadie te complete, tú ya eres luz para quienes te rodean.</div>
+          <div class="reason-item"><span class="emoji">🦋</span> <strong>Permítete volar.</strong> Mereces cosas bonitas, sueños cumplidos y una vida llena de alegría.</div>
+          <div class="reason-item"><span class="emoji">💪</span> <strong>Tu fuerza inspira.</strong> Aunque no lo veas, tu manera de salir adelante motiva a otros a no rendirse.</div>
+          <div class="reason-item"><span class="emoji">💐</span> <strong>Eres suficiente.</strong> Tal como eres, con tus virtudes y tus días grises, eres suficiente y vales mucho.</div>
+          <div class="reason-item"><span class="emoji">⭐</span> <strong>El mundo es mejor contigo.</strong> Y si algún día lo dudas, aquí estoy yo para recordártelo.</div>
+        </div>
+      </div>
+
+      <div class="letter">
+        <div class="letter-stitch stitch-tl"><img src="Rostro azul de ojos enormes.png" alt="Stitch"></div>
+        <div class="letter-stitch stitch-tr"><img src="Rostro azul de ojos enormes.png" alt="Stitch"></div>
+        <div class="letter-stitch stitch-bl"><img src="Rostro azul de ojos enormes.png" alt="Stitch"></div>
+        <div class="letter-stitch stitch-br"><img src="Rostro azul de ojos enormes.png" alt="Stitch"></div>
+
+        <h2>💌 Una carta para ti, mi bro Yes</h2>
+        
+        <div class="cita-cancion">
+          🎶 "Sé que la distancia no es fácil, pero entre tú y yo siempre habrá un lazo que no se rompe. <br>
+          No importa el tiempo, no importa el espacio, siempre estaré para ti." 🎶 <br>
+          <small style="opacity:0.8; font-style: normal; font-weight: bold; color: #8a1f3d;">Para ti</small>
+        </div>
+
+        <p>Yes:</p>
+        <p>Hoy me toca escribirte estas líneas, y créeme que no ha sido fácil encontrar las palabras correctas para despedirme de alguien que se volvió tan importante en mi vida. No sé muy bien por dónde empezar, así que voy a empezar por lo más simple y sincero: <span class="highlight">gracias</span>. Gracias por haber llegado a mi vida, por haberte cruzado en mi camino, por todas esas risas, por los momentos que compartimos y por todo lo que me enseñaste sin siquiera darte cuenta.</p>
+        <p>Cuando entré a este trabajo no imaginaba que iba a encontrar a alguien como tú. Pensé que solo iba a cumplir con mis tareas, hacer mis horarios y volver a casa. Pero la vida tiene esas cosas bonitas, esas sorpresas que no planeas, y una de ellas fuiste tú. Llegaste sin hacer ruido y poco a poco te fuiste quedando en mi corazón como una verdadera hermana, como mi bro del alma.</p>
+        <p>Hoy me toca irme, y aunque esta decisión la tomo con ilusión por lo que viene en mi camino, también la tomo con un poquito de tristeza por todo lo que dejo atrás. Y no te voy a mentir: una de las cosas que más voy a extrañar eres tú. Tu forma de hablar, tus ocurrencias, tus consejos, las veces que nos reímos de cosas que solo nosotras entendíamos, los días en los que el trabajo era pesado y tú con una palabra o una mirada me hacías sentir que todo iba a estar bien. Eso no se olvida, y eso no se reemplaza.</p>
+        <p>Quiero que sepas algo muy importante, y quiero que lo leas con calma porque lo digo con el corazón en la mano: <span class="highlight">eres una mujer increíble</span>. Y no lo digo por decir, lo digo porque lo he visto con mis propios ojos. He visto tu valentía cuando las cosas se ponen difíciles, he visto tu entereza cuando la vida te pone pruebas, he visto tu corazón noble cuando ayudas sin esperar nada a cambio, he visto tu sonrisa iluminando los días grises, y he visto esa fuerza silenciosa que tienes para seguir adelante incluso cuando nadie te aplaude. Eso es admirable, y muy poca gente lo tiene.</p>
+        <p>A veces me da la impresión de que tú no te das cuenta de todo lo que vales. Y si algún día lo dudas, quiero que vuelvas a leer esta carta. Quiero que recuerdes que <span class="highlight">vales muchísimo</span>, mucho más de lo que cualquier persona pueda decirte. Vales por tu manera de ser, por tu nobleza, por tu honestidad, por tu esfuerzo, por tu capacidad de querer, por tu manera de levantarte cada día a luchar por tus sueños. Vales por ti, por lo que eres, sin necesidad de demostrarle nada a nadie.</p>
+        <p>Mi bro, <span class="highlight">no te rindas nunca</span>. Sé que la vida a veces se pone pesada, que hay días en los que todo parece cuesta arriba, días en los que uno quisiera quedarse en la cama y no despertar, días en los que las fuerzas flaquean y las dudas aparecen. Pero también sé que dentro de ti vive una mujer fuerte, una mujer que ha sabido salir de cosas que tal vez ni yo imagino, una mujer que se ha levantado después de cada caída y que no se ha dejado vencer. Esa mujer es la que tiene que seguir adelante. Esa mujer es la que no puede rendirse. Esa mujer es la que va a lograr todo lo que se proponga, porque tiene el coraje y tiene el corazón para hacerlo.</p>
+        <p>Cuando te sientas cansada, respira. Cuando sientas que ya no puedes más, descansa, pero no te rindas. Cuando las lágrimas salgan sin control, déjalas salir, llora lo que tengas que llorar, pero después levántate y sigue. Cuando sientas que nadie te entiende, recuerda que aquí estoy yo. Cuando sientas que el mundo te queda grande, recuerda que tú eres más grande que cualquier obstáculo que se te ponga enfrente. Y si en algún momento olvidas todo esto, aquí estará esta carta y aquí estará tu bro para recordártelo.</p>
+        <p>Quiero que sepas que <span class="highlight">siempre estaré contigo</span>. Aunque ya no compartamos el mismo lugar de trabajo, aunque ya no nos veamos todos los días, aunque la rutina cambie y la distancia se interponga, mi amistad no se va a ir. No importa a dónde me vaya ni cuánto tiempo pase: si me necesitas, ahí estaré. Para escucharte cuando tengas un mal día. Para celebrar contigo tus logros. Para aconsejarte si me lo pides. Para mandarte un mensaje que te saque una sonrisa cuando menos lo esperes. Para decirte "tú puedes" cuando sientas que no. Para recordarte lo increíble que eres cuando se te olvide. Para lo que sea, mi bro. <span class="highlight">Cuenta conmigo, siempre</span>.</p>
+        <p>Porque eso es lo que significa ser bro, ¿no? Estar en las buenas y en las malas. Ser esa persona con la que puedes contar sin miedo, esa persona que no te va a juzgar, esa persona que se alegra por tus triunfos como si fueran suyos, esa persona que te quiere tal como eres. Y yo quiero ser esa persona para ti, mi bro. Quiero ser esa amiga que se queda, aunque la distancia diga lo contrario. Quiero ser esa voz que te dice "aquí estoy" cuando el mundo se ponga ruidoso. Quiero ser ese abrazo virtual que llega justo cuando más lo necesitas.</p>
+        <p>Y hablando de Ohana, quiero recordarte algo que Stitch siempre dice y que hoy tiene más sentido que nunca: <span class="highlight">"Ohana significa familia, y familia no se abandona. Nunca se olvida"</span>. Pues bien, mi bro, tú ya eres parte de mi Ohana. No importa que no compartamos sangre, no importa que no seamos hermanas de verdad, porque la familia también se elige, y yo te elijo a ti. Te elijo como mi hermana del alma, como mi bro, como esa persona que quiero tener cerca aunque sea a la distancia. Y la familia no se abandona, mi bro. La familia se lleva en el corazón para siempre.</p>
+        <p>Te deseo todo lo mejor del mundo, y lo digo de verdad, con el corazón. Te deseo que encuentres alegría en las cosas pequeñas, que te rodees de gente que te quiera bien, que te valore y que te respete. Te deseo que tus sueños se cumplan, y si no se cumplen todos, que al menos te dejen aprendizajes bonitos. Te deseo que cada día tengas un motivo para sonreír. Te deseo salud, paz, amor propio y muchas razones para sentirte orgullosa de ti misma. Te deseo que nunca te falte trabajo, que nunca te falte pan en la mesa, pero sobre todo que nunca te falte amor en el corazón.</p>
+        <p>Y te deseo algo más: que <span class="highlight">nunca olvides lo mucho que vales</span>. Que no dejes que nadie te haga sentir menos. Que no permitas que nadie apague tu luz. Que no te conformes con migajas cuando mereces un banquete. Que no te quedes donde no te valoran. Que no te rindas por miedo a lo que dirán. Que seas valiente, que seas libre, que seas feliz. Porque te lo mereces, mi bro. Te lo mereces todo.</p>
+        <p>Gracias por cada momento compartido. Gracias por las risas, por las pláticas, por los consejos, por las veces que me escuchaste, por las veces que me apoyaste, por las veces que simplemente estuviste ahí sin decir nada y con eso fue suficiente. Gracias por ser tú, con tus virtudes y tus defectos, con tus días buenos y tus días malos, porque incluso en tus días malos fuiste una bendición en mi vida. Gracias por haberme permitido conocerte y por haberme regalado tu amistad. Gracias, de verdad, de todo corazón.</p>
+        <p>Esto no es un adiós, mi bro. Es un "hasta pronto". Es un "nos seguimos escribiendo". Es un "aquí estoy para lo que necesites". Es un "te quiero mucho, aunque no siempre lo diga". Es un "gracias por tanto, perdón por tan poco". Es un "cuídate, que aquí tu bro te espera con los brazos abiertos". Es un "que Dios te bendiga siempre y te llene de cosas bonitas". Es un "nos vemos pronto, porque esto no se acaba aquí".</p>
+        <p>Y si algún día sientes que el mundo se te viene encima, si algún día sientes que ya no puedes, si algún día sientes que necesitas un abrazo, un consejo, una palabra de aliento o simplemente a alguien que te escuche, no lo dudes ni un segundo: <span class="highlight">escríbeme, llámame, búscame</span>. Aquí voy a estar. No importa la hora, no importa el día, no importa cuánto tiempo haya pasado. Aquí estaré, porque eso es lo que hacen los bros, y porque tú te mereces tener a alguien que esté para ti siempre.</p>
+        <p>Te quiere, te admira y te lleva en el corazón, siempre.</p>
+        <p class="signature">Con todo mi cariño,<br>Tu bro 💙🌺</p>
+      </div>
+
+      
+<div class="surprise-section">
+  <button class="btn-surprise" onclick="mostrarMensaje('msgYes')">
+    🎁 Si hoy necesitas un abrazo, abre aquí, mi niña
+  </button>
+
+  <div class="hidden-message" id="msgYes">
+    <div class="hug-icon">🤗💙</div>
+
+    <h3>Un abrazo que atraviesa cualquier distancia</h3>
+
+    <p>
+      Si llegaste hasta aquí, quiero que por un momento cierres
+      tus ojitos, respires profundamente y te imagines que estoy
+      justo frente a ti, abriendo mis brazos para darte uno de
+      esos abrazos que parecen detener el tiempo.
+    </p>
+
+    <p>
+      Quiero que recuerdes que eres una persona maravillosa,
+      que tienes un corazón enorme y que vales muchísimo.
+      No permitas que un día difícil te haga olvidar lo increíble
+      que eres ni todo lo bonito que hay dentro de ti.
+    </p>
+
+    <p>
+      Y si algún día la tristeza toca tu puerta, si sientes que
+      las cosas no salen como esperabas o simplemente necesitas
+      un poquito de cariño, regresa aquí y recuerda que hay alguien
+      que desea verte sonreír, que cree en ti y que siempre tendrá
+      palabras bonitas para recordarte lo especial que eres.
+    </p>
+
+    <p>
+      Me encantaría estar ahí para abrazarte, hacerte alguna de
+      mis bromas, molestarte un poquito hasta sacarte una sonrisa
+      y recordarte que no tienes que ser fuerte todo el tiempo.
+      También está bien descansar, llorar y volver a intentarlo.
+    </p>
+
+    <p>
+      No importa qué tan complicado sea el día, nunca olvides
+      que mereces amor, paciencia, tranquilidad y muchísimas
+      cosas bonitas.
+    </p>
+
+    <div class="hug-final">
+      <span>💙🌷</span>
+      <strong>Y si hoy no tienes fuerzas para sonreír,
+      déjame recordarte por qué tu sonrisa es tan bonita.</strong>
+      <span>🌷💙</span>
+    </div>
+
+    <p class="signature">
+      Con muchísimo cariño, tu bro que siempre estará
+      deseándote lo mejor. 🥹
+    </p>
+  </div>
+</div>
+
+
+  <!-- ================= PÁGINA 3: ANNIE (CON CONTRASEÑA) ================= -->
+  <div id="pagina-annie" class="pagina">
+    
+    <!-- Pantalla de Contraseña Annie -->
+    <div id="lock-annie" class="lock-screen">
+      <h2>🔒 Carta Privada</h2>
+      <p>Esta cartita es especialmente para Annie.</p>
+      <input type="password" id="pass-annie" class="lock-input" placeholder="Escribe la contraseña...">
+      <button class="lock-btn" onclick="desbloquear('annie')">Desbloquear</button>
+      <div id="error-annie" class="lock-error"></div>
+    </div>
+
+    <!-- Contenido de la Carta de Annie (Oculto inicialmente) -->
+    <div id="contenido-annie" style="display: none;">
+      <div class="header">
+        <h1 class="title">Para mi bro Annie 🌸</h1>
+        <p class="subtitle">Un detalle coquette para una mujer increíble ✨</p>
+      </div>
+
+      <div class="card">
+        <h2>🌸 Flor de primavera 🌸</h2>
+        <p>"Las flores más bonitas crecen en los lugares más inesperados, y tú eres la prueba de eso."</p>
+        <p>Aunque me vaya, mi cariño y mi admiración por ti se quedan para siempre. 💖</p>
+      </div>
+
+      <div class="card">
+        <h2>✨ Detalles bonitos para ti ✨</h2>
+        <div class="reasons">
+          <div class="reason-item"><span class="emoji">🌸</span> <strong>Eres única.</strong> No hay otra como tú, con tu estilo, tu dulzura y esa elegancia que te caracteriza.</div>
+          <div class="reason-item"><span class="emoji">💖</span> <strong>Tu sonrisa ilumina.</strong> No sabes lo bonito que es verte sonreír, alegra el día de cualquiera.</div>
+          <div class="reason-item"><span class="emoji">🦋</span> <strong>Eres libre y hermosa.</strong> Como una mariposa, mereces volar y ser feliz sin ataduras.</div>
+          <div class="reason-item"><span class="emoji">🌟</span> <strong>Brillas con luz propia.</strong> No necesitas que nadie te diga lo bonita que eres, ya lo demuestras con tu esencia.</div>
+          <div class="reason-item"><span class="emoji">🌷</span> <strong>Nunca te rindas.</strong> Las flores también se marchitan un poco, pero siempre vuelven a florecer. Tú también.</div>
+        </div>
+      </div>
+
+      <div class="letter-annie">
+        <div class="flower-corner fc-tl">🌸</div>
+        <div class="flower-corner fc-tr">🌺</div>
+        <div class="flower-corner fc-bl">🌷</div>
+        <div class="flower-corner fc-br">🌻</div>
+
+        <h2>💌 Una cartita para ti, Annie</h2>
+        <p>Mi querida Annie:</p>
+        <p>Hoy me toca escribirte un pedacito de mi corazón, porque aunque me vaya, hay personas que se quedan grabadas para siempre. Y tú eres una de ellas. Escribirte es fácil, porque las palabras bonitas salen solas cuando se trata de alguien como tú.</p>
+        <p>Llegaste a mi vida de trabajo sin hacer ruido, pero con una luz tan bonita que es imposible no notarla. Tienes una forma de ser tan única, tan tú, que contagias alegría a donde quiera que vas. Y no lo digo por quedar bien, lo digo porque lo he visto: tus risas, tus ocurrencias, esa forma de ser tan espontánea, y al mismo tiempo tan tierna. Eres una mujer que vale muchísimo.</p>
+        <p>A veces siento que no te das cuenta de lo especial que eres. Y si algún día lo dudas, quiero que recuerdes estas líneas: <span class="highlight">eres una mujer increíble</span>. No por lo que haces, sino por lo que eres. Por tu corazón, por tu nobleza, por tu valentía, por tu forma de querer, por tu forma de estar. Porque detrás de esa sonrisa que regalas hay una mujer fuerte que ha sabido salir adelante, que no se ha rendido, y que sigue brillando aunque a veces el mundo se ponga gris.</p>
+        <p>Quiero que sepas que <span class="highlight">nunca debes rendirte</span>. La vida a veces se pone difícil, y no te voy a decir que siempre va a ser fácil, porque no lo será. Pero sí te voy a decir que eres más fuerte de lo que crees y más valiente de lo que imaginas. Que cada caída te hace más sabia, y que cada lágrima que se te escape está regando esas flores que tú misma vas a cosechar. Porque tú tienes luz propia, Annie, y eso no se apaga con nada.</p>
+        <p>También quiero que sepas que <span class="highlight">siempre estaré contigo</span>. Aunque ya no compartamos el mismo lugar de trabajo, aunque la distancia nos ponga kilómetros de por medio, mi cariño por ti no cambia. Si algún día necesitas un consejo, un abrazo, una palabra de aliento, un hombro para llorar o simplemente a alguien que te escuche, ahí voy a estar. No importa la hora, no importa el día, no importa nada. Cuenta conmigo, siempre.</p>
+        <p>Me despido, pero no para siempre. Me despido con un "hasta pronto", con un "te deseo lo mejor", con un "que seas muy feliz y que brille esa sonrisa que te ilumina el rostro". Que te vaya bonito en todo, mi Annie. Que seas valiente, que seas libre, que seas feliz. Que nunca te falte amor, ni salud, ni razones para sonreír. Y que nunca, nunca, olvides lo mucho que vales.</p>
+        <p>Con cariño, con admiración, y con el corazón lleno de gratitud por haberte conocido, me despido.</p>
+        <p class="signature">Con todo mi cariño,<br>Tu bro 💖🌸</p>
+      </div>
+
+      <div class="surprise-section">
+        <button class="btn-surprise" onclick="mostrarMensaje('msgAnnie')">🎁 Haz clic aquí para un detalle especial</button>
+        <div class="hidden-message" id="msgAnnie">
+          🌸 <strong>¡Eres una flor única y preciosa!</strong> 🌸<br><br>
+          Nunca dejes que nadie te haga sentir menos. Brilla, florece y sé feliz. Aquí tienes a tu bro para siempre. 💖<br><br>
+          <span style="font-size:1.5rem;">¡Que Dios te llene de bendiciones y flores bonitas! 🌺</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Hecho con mucho cariño 💙 · Ohana nunca se olvida 🌺
+  </div>
+
+</div>
+
+<script>
+  // --- CONFIGURACIÓN DE CONTRASEÑAS ---
+  // Cambia el texto entre comillas por la contraseña que tú quieras.
+  const PASS_YES = "yes123";
+  const PASS_ANNIE = "annie123";
+
+  // --- CONTROL DE MÚSICA Y MENÚ ---
+  const bgMusic = document.getElementById('bgMusic');
+  const menuLateral = document.getElementById('menuLateral');
+  const btnInicio = document.getElementById('btn-inicio');
+  const btnYes = document.getElementById('btn-yes');
+  const btnAnnie = document.getElementById('btn-annie');
+
+  function toggleMenu() {
+    menuLateral.classList.toggle('abierto');
+  }
+
+  function cambiarPagina(pagina) {
+    // Cerrar menú
+    menuLateral.classList.remove('abierto');
+
+    // Ocultar todas las páginas
+    document.querySelectorAll('.pagina').forEach(p => p.classList.remove('activa'));
+    document.querySelectorAll('.menu-lateral button').forEach(b => b.classList.remove('active'));
+
+    // Detener música por defecto al cambiar de página
+    bgMusic.pause();
+
+    // Mostrar la seleccionada
+    if (pagina === 'inicio') {
+      document.getElementById('pagina-inicio').classList.add('activa');
+      btnInicio.classList.add('active');
+      document.body.classList.remove('annie-theme');
+    } else if (pagina === 'yes') {
+      document.getElementById('pagina-yes').classList.add('activa');
+      btnYes.classList.add('active');
+      document.body.classList.remove('annie-theme');
+      
+      // Si ya está desbloqueada, suena la música. Si no, esperamos al desbloqueo.
+      if (document.getElementById('contenido-yes').style.display === 'block') {
+        bgMusic.play();
+      }
+    } else if (pagina === 'annie') {
+      document.getElementById('pagina-annie').classList.add('activa');
+      btnAnnie.classList.add('active');
+      document.body.classList.add('annie-theme');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Función para validar contraseña
+  function desbloquear(persona) {
+    const input = document.getElementById('pass-' + persona).value;
+    const errorDiv = document.getElementById('error-' + persona);
+    
+    if (persona === 'yes' && input === PASS_YES) {
+      document.getElementById('lock-yes').style.display = 'none';
+      document.getElementById('contenido-yes').style.display = 'block';
+      bgMusic.play().catch(e => console.log("Música bloqueada por el navegador, requiere interacción."));
+      errorDiv.textContent = '';
+    } else if (persona === 'annie' && input === PASS_ANNIE) {
+      document.getElementById('lock-annie').style.display = 'none';
+      document.getElementById('contenido-annie').style.display = 'block';
+      errorDiv.textContent = '';
+    } else {
+      errorDiv.textContent = "❌ Contraseña incorrecta. ¡Intenta de nuevo!";
+      document.getElementById('pass-' + persona).value = '';
+    }
+  }
+
+  // --- EFECTOS DE FONDO (ESTRELLAS Y FUGACES) ---
+  const starsContainer = document.getElementById('stars');
+  
+  // Crear estrellas estáticas
+  for (let i = 0; i < 100; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 3 + 1;
+    star.style.width = size + 'px';
+    star.style.height = size + 'px';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    starsContainer.appendChild(star);
+  }
+
+  // Crear estrellas fugaces
+  function crearEstrellaFugaz() {
+    const shootingStar = document.createElement('div');
+    shootingStar.className = 'shooting-star';
+    shootingStar.style.left = Math.random() * 100 + '%';
+    shootingStar.style.top = Math.random() * 100 + '%';
+    shootingStar.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+    starsContainer.appendChild(shootingStar);
+    
+    // Eliminar después de la animación
+    setTimeout(() => {
+      shootingStar.remove();
+    }, 3000);
+  }
+  
+  // Generar una estrella fugaz cada 3 a 6 segundos
+  setInterval(crearEstrellaFugaz, 4000);
+
+  // Corazones flotantes
+  function crearCorazon() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    const emojis = document.body.classList.contains('annie-theme') 
+      ? ['🌸', '🌺', '🌷', '💖', '🦋'] 
+      : ['💙', '🌺', '✨', '💎', '🌸', '💖'];
+    heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+    heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }
+  setInterval(crearCorazon, 1500);
+
+  function mostrarMensaje(id) {
+    const msg = document.getElementById(id);
+    if (msg.style.display === 'block') {
+      msg.style.display = 'none';
+    } else {
+      msg.style.display = 'block';
+      for (let i = 0; i < 15; i++) {
+        setTimeout(crearCorazon, i * 100);
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
