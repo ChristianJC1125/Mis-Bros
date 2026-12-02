@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Para mis bros: Yes & Annie 💙🌺</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -76,18 +76,18 @@
   /* Botón Hamburguesa */
   .hamburger-btn {
     position: fixed;
-    top: 20px; right: 20px; z-index: 100;
+    top: 15px; right: 15px; z-index: 100;
     background: rgba(255, 255, 255, 0.1);
     border: 2px solid #fff;
     border-radius: 50%;
-    width: 50px; height: 50px;
+    width: 45px; height: 45px;
     cursor: pointer;
     display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
     backdrop-filter: blur(5px);
     transition: all 0.3s;
   }
   .hamburger-btn span {
-    display: block; width: 25px; height: 3px;
+    display: block; width: 20px; height: 2px;
     background: #fff; border-radius: 3px; transition: 0.3s;
   }
   .hamburger-btn:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.1); }
@@ -97,8 +97,9 @@
   /* Menú Lateral */
   .menu-lateral {
     position: fixed;
-    top: 0; right: -300px;
-    width: 300px; height: 100vh;
+    top: 0; right: -100%;
+    width: 80%; max-width: 300px;
+    height: 100vh;
     background: #0a0a0a;
     border-left: 3px solid #fff;
     padding: 80px 20px 20px;
@@ -106,15 +107,17 @@
     transition: right 0.4s ease;
     display: flex; flex-direction: column; gap: 15px;
     box-shadow: -10px 0 30px rgba(0,0,0,0.8);
+    overflow-y: auto;
   }
   .menu-lateral.abierto { right: 0; }
-  .menu-lateral h3 { color: #fff; text-align: center; margin-bottom: 20px; font-size: 1.3rem; }
+  .menu-lateral h3 { color: #fff; text-align: center; margin-bottom: 20px; font-size: 1.2rem; }
   .menu-lateral button {
     background: transparent; color: #fff;
     border: 2px solid #555;
-    padding: 15px; border-radius: 15px;
-    font-size: 1.1rem; font-family: inherit;
+    padding: 12px 15px; border-radius: 15px;
+    font-size: 1rem; font-family: inherit;
     cursor: pointer; transition: 0.3s; text-align: left;
+    width: 100%;
   }
   .menu-lateral button:hover { background: #fff; color: #000; transform: translateX(-5px); }
   .menu-lateral button.active { background: #fff; color: #000; }
@@ -122,7 +125,7 @@
   .container {
     position: relative; z-index: 2;
     max-width: 950px; margin: 0 auto;
-    padding: 80px 20px 40px;
+    padding: 80px 15px 40px;
   }
 
   /* Páginas */
@@ -131,95 +134,100 @@
   @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
   /* Header */
-  .header { text-align: center; padding: 30px 20px; }
+  .header { text-align: center; padding: 20px 10px; }
   
   /* Títulos */
-  .title { font-size: 2.5rem; color: #fff; text-shadow: 3px 3px 0 #000, 0 0 25px #fff; margin: 20px 0 10px; line-height: 1.3; }
-  .subtitle { font-size: 1.2rem; color: #ccc; opacity: 0.95; }
+  .title { font-size: 2.2rem; color: #fff; text-shadow: 3px 3px 0 #000, 0 0 25px #fff; margin: 15px 0 10px; line-height: 1.3; word-wrap: break-word; }
+  .subtitle { font-size: 1.1rem; color: #ccc; opacity: 0.95; }
 
   /* Tarjetas */
   .card {
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 25px; padding: 35px 30px; margin: 30px 0;
+    border-radius: 25px; padding: 30px 20px; margin: 25px 0;
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
   }
-  .card h2 { color: #fff; text-align: center; font-size: 1.6rem; margin-bottom: 20px; text-shadow: 2px 2px 0 #000; }
-  .card p { font-size: 1.1rem; line-height: 1.8; color: #eee; margin-bottom: 15px; text-align: center; }
+  .card h2 { color: #fff; text-align: center; font-size: 1.4rem; margin-bottom: 20px; text-shadow: 2px 2px 0 #000; }
+  .card p { font-size: 1rem; line-height: 1.8; color: #eee; margin-bottom: 15px; text-align: center; }
 
   /* Razones */
   .reasons { display: grid; gap: 15px; margin-top: 20px; }
-  .reason-item { background: rgba(255, 255, 255, 0.03); border-left: 5px solid #fff; border-radius: 15px; padding: 16px 22px; font-size: 1.05rem; line-height: 1.6; transition: 0.3s; color: #eee; }
+  .reason-item { background: rgba(255, 255, 255, 0.03); border-left: 5px solid #fff; border-radius: 15px; padding: 15px 18px; font-size: 0.95rem; line-height: 1.6; transition: 0.3s; color: #eee; }
   .reason-item:hover { transform: translateX(8px); background: rgba(255, 255, 255, 0.1); }
-  .reason-item span.emoji { font-size: 1.4rem; margin-right: 10px; }
+  .reason-item span.emoji { font-size: 1.3rem; margin-right: 8px; }
 
   /* Carta Yes */
   .letter {
     background: #fffaf6; color: #3a1520;
-    border-radius: 20px; padding: 60px 55px;
-    margin: 45px 0; box-shadow: 0 12px 45px rgba(0, 0, 0, 0.4);
-    position: relative; line-height: 1.95; font-size: 1.06rem;
+    border-radius: 20px; padding: 40px 25px;
+    margin: 30px 0; box-shadow: 0 12px 45px rgba(0, 0, 0, 0.4);
+    position: relative; line-height: 1.9; font-size: 1rem;
     border: 3px dashed #8a1f3d; overflow: hidden;
   }
-  .letter::before { content: "💌"; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 2.5rem; background: #fffaf6; padding: 5px 15px; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.25); z-index: 10; }
+  .letter::before { content: "💌"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 2.2rem; background: #fffaf6; padding: 5px 12px; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.25); z-index: 10; }
   
-  .letter-stitch { position: absolute; width: 100px; height: 100px; opacity: 0.3; pointer-events: none; z-index: 1; }
+  .letter-stitch { position: absolute; width: 70px; height: 70px; opacity: 0.3; pointer-events: none; z-index: 1; }
   .letter-stitch img { width: 100%; height: 100%; object-fit: contain; }
-  .stitch-tl { top: 15px; left: 15px; transform: rotate(-15deg); }
-  .stitch-tr { top: 15px; right: 15px; transform: rotate(15deg) scaleX(-1); }
-  .stitch-bl { bottom: 15px; left: 15px; transform: rotate(15deg) scaleY(-1); }
-  .stitch-br { bottom: 15px; right: 15px; transform: rotate(-15deg) scale(-1, -1); }
+  .stitch-tl { top: 10px; left: 10px; transform: rotate(-15deg); }
+  .stitch-tr { top: 10px; right: 10px; transform: rotate(15deg) scaleX(-1); }
+  .stitch-bl { bottom: 10px; left: 10px; transform: rotate(15deg) scaleY(-1); }
+  .stitch-br { bottom: 10px; right: 10px; transform: rotate(-15deg) scale(-1, -1); }
 
-  .letter h2 { color: #6b1230; text-align: center; font-size: 1.8rem; margin-bottom: 30px; position: relative; z-index: 2; }
+  .letter h2 { color: #6b1230; text-align: center; font-size: 1.5rem; margin-bottom: 25px; position: relative; z-index: 2; }
   .letter p { margin-bottom: 18px; color: #4a1c28; text-align: justify; position: relative; z-index: 2; }
   .letter .highlight { background: linear-gradient(transparent 60%, #f7c9d6 60%); font-weight: bold; color: #6b1230; }
-  .letter .signature { text-align: right; font-style: italic; margin-top: 35px; color: #6b1230; font-size: 1.15rem; font-weight: bold; position: relative; z-index: 2; }
+  .letter .signature { text-align: right; font-style: italic; margin-top: 35px; color: #6b1230; font-size: 1.1rem; font-weight: bold; position: relative; z-index: 2; }
 
   /* Cita de la canción */
   .cita-cancion {
     background: #f7e5ea; border-left: 5px solid #8a1f3d; 
-    padding: 20px; margin: 25px 0; border-radius: 10px; 
-    font-style: italic; text-align: center; font-size: 1.1rem; 
+    padding: 15px; margin: 20px 0; border-radius: 10px; 
+    font-style: italic; text-align: center; font-size: 1rem; 
     color: #4a1c28; position: relative; z-index: 2;
   }
 
   /* Carta Annie (Floral) */
   .letter-annie {
     background: #fff0f5; color: #4a1524;
-    border-radius: 20px; padding: 60px 55px;
-    margin: 45px 0; box-shadow: 0 12px 45px rgba(0, 0, 0, 0.2);
-    position: relative; line-height: 1.95; font-size: 1.06rem;
+    border-radius: 20px; padding: 40px 25px;
+    margin: 30px 0; box-shadow: 0 12px 45px rgba(0, 0, 0, 0.2);
+    position: relative; line-height: 1.9; font-size: 1rem;
     border: 4px dotted #f48fb1; overflow: hidden;
     background-image: radial-gradient(#f8bbd0 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-size: 15px 15px;
   }
-  .letter-annie::before { content: "🌸"; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 2.5rem; background: #fff0f5; padding: 5px 15px; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); z-index: 10; }
+  .letter-annie::before { content: "🌸"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 2.2rem; background: #fff0f5; padding: 5px 12px; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); z-index: 10; }
   
-  .flower-corner { position: absolute; font-size: 3rem; opacity: 0.4; pointer-events: none; z-index: 1; }
-  .fc-tl { top: 10px; left: 10px; transform: rotate(-20deg); }
-  .fc-tr { top: 10px; right: 10px; transform: rotate(20deg); }
-  .fc-bl { bottom: 10px; left: 10px; transform: rotate(20deg); }
-  .fc-br { bottom: 10px; right: 10px; transform: rotate(-20deg); }
+  .flower-corner { position: absolute; font-size: 2.5rem; opacity: 0.4; pointer-events: none; z-index: 1; }
+  .fc-tl { top: 5px; left: 5px; transform: rotate(-20deg); }
+  .fc-tr { top: 5px; right: 5px; transform: rotate(20deg); }
+  .fc-bl { bottom: 5px; left: 5px; transform: rotate(20deg); }
+  .fc-br { bottom: 5px; right: 5px; transform: rotate(-20deg); }
 
-  .letter-annie h2 { color: #880e4f; text-align: center; font-size: 1.8rem; margin-bottom: 30px; position: relative; z-index: 2; font-family: 'Georgia', serif; }
+  .letter-annie h2 { color: #880e4f; text-align: center; font-size: 1.5rem; margin-bottom: 25px; position: relative; z-index: 2; font-family: 'Georgia', serif; }
   .letter-annie p { margin-bottom: 18px; color: #4a1524; text-align: justify; position: relative; z-index: 2; font-family: 'Georgia', serif; }
   .letter-annie .highlight { background: linear-gradient(transparent 60%, #f8bbd0 60%); font-weight: bold; color: #880e4f; }
-  .letter-annie .signature { text-align: right; font-style: italic; margin-top: 35px; color: #880e4f; font-size: 1.15rem; font-weight: bold; position: relative; z-index: 2; font-family: 'Georgia', serif; }
+  .letter-annie .signature { text-align: right; font-style: italic; margin-top: 35px; color: #880e4f; font-size: 1.1rem; font-weight: bold; position: relative; z-index: 2; font-family: 'Georgia', serif; }
 
   /* Botón Sorpresa */
-  .surprise-section { text-align: center; margin: 40px 0; }
-  .btn-surprise { background: #fff; color: #000; border: 2px solid #fff; padding: 18px 42px; font-size: 1.15rem; font-family: inherit; border-radius: 50px; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,0.4); transition: 0.3s; font-weight: bold; }
-  .btn-surprise:hover { transform: scale(1.07); box-shadow: 0 12px 32px rgba(255,255,255,0.2); background: #eee; }
+  .surprise-section { text-align: center; margin: 30px 0; }
+  .btn-surprise { 
+    background: #fff; color: #000; border: 2px solid #fff; 
+    padding: 15px 25px; font-size: 1rem; font-family: inherit; 
+    border-radius: 50px; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,0.4); 
+    transition: 0.3s; font-weight: bold; width: 100%; max-width: 400px;
+  }
+  .btn-surprise:hover { transform: scale(1.05); box-shadow: 0 12px 32px rgba(255,255,255,0.2); background: #eee; }
   body.annie-theme .btn-surprise { background: #f48fb1; border-color: #f48fb1; color: #111; }
   
-  .hidden-message { display: none; margin-top: 30px; padding: 30px; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 20px; font-size: 1.15rem; line-height: 1.8; color: #fff; }
+  .hidden-message { display: none; margin-top: 25px; padding: 25px 15px; background: rgba(255, 255, 255, 0.1); border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 20px; font-size: 1rem; line-height: 1.8; color: #fff; text-align: left; }
   body.annie-theme .hidden-message { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: #f48fb1; }
   @keyframes popIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
   .hidden-message.show { display: block; animation: popIn 0.6s ease; }
 
   /* Footer */
-  .footer { text-align: center; padding: 30px 20px; color: #888; font-size: 0.95rem; opacity: 0.9; }
+  .footer { text-align: center; padding: 30px 15px; color: #888; font-size: 0.9rem; opacity: 0.9; }
 
   /* --- ESTILOS DE CONTRASEÑA --- */
   .lock-screen {
@@ -228,25 +236,25 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 50px 20px;
+    padding: 40px 20px;
     background: rgba(255, 255, 255, 0.05);
     border-radius: 20px;
-    margin: 50px auto;
-    max-width: 500px;
+    margin: 30px auto;
+    width: 100%; max-width: 450px;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
   }
-  .lock-screen h2 { font-size: 2rem; color: #fff; margin-bottom: 10px; }
-  .lock-screen p { color: #ccc; margin-bottom: 30px; font-size: 1.1rem; }
+  .lock-screen h2 { font-size: 1.8rem; color: #fff; margin-bottom: 10px; }
+  .lock-screen p { color: #ccc; margin-bottom: 25px; font-size: 1rem; }
   .lock-input {
     width: 100%;
-    padding: 15px;
+    padding: 12px;
     border-radius: 10px;
     border: 2px solid #555;
     background: rgba(0, 0, 0, 0.6);
     color: #fff;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     margin-bottom: 20px;
     text-align: center;
     outline: none;
@@ -254,18 +262,19 @@
   }
   .lock-input:focus { border-color: #fff; box-shadow: 0 0 15px rgba(255, 255, 255, 0.3); }
   .lock-btn {
-    padding: 15px 40px;
+    padding: 12px 30px;
     border-radius: 30px;
     border: none;
     background: #fff;
     color: #000;
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
+    width: 100%; max-width: 200px;
   }
   .lock-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
-  .lock-error { color: #ff6b6b; margin-top: 15px; font-weight: bold; min-height: 20px; }
+  .lock-error { color: #ff6b6b; margin-top: 15px; font-weight: bold; min-height: 20px; font-size: 0.9rem; }
 
   /* Estilos específicos del candado para Annie */
   body.annie-theme .lock-screen { border-color: #f48fb1; background: rgba(244, 143, 177, 0.1); }
@@ -273,13 +282,17 @@
   body.annie-theme .lock-input:focus { border-color: #f48fb1; box-shadow: 0 0 15px rgba(244, 143, 177, 0.3); }
   body.annie-theme .lock-btn { background: #f48fb1; color: #111; }
 
-  /* Media Queries */
-  @media (max-width: 600px) {
-    .title { font-size: 1.8rem; }
-    .card { padding: 25px 18px; }
-    .letter, .letter-annie { padding: 45px 22px; font-size: 1rem; }
-    .letter-stitch { width: 70px; height: 70px; opacity: 0.2; }
-    .container { padding-top: 80px; }
+  /* Media Queries para Celulares y Tablets */
+  @media (min-width: 768px) {
+    .title { font-size: 2.5rem; }
+    .card { padding: 35px 30px; }
+    .letter, .letter-annie { padding: 60px 55px; font-size: 1.06rem; }
+    .letter-stitch { width: 100px; height: 100px; }
+    .flower-corner { font-size: 3rem; }
+    .letter h2, .letter-annie h2 { font-size: 1.8rem; }
+    .letter::before, .letter-annie::before { font-size: 2.5rem; top: -25px; }
+    .btn-surprise { width: auto; }
+    .menu-lateral { width: 300px; }
   }
 </style>
 </head>
@@ -307,6 +320,7 @@
 
 <div class="container">
 
+  <!-- ================= PÁGINA 1: INICIO ================= -->
   <div id="pagina-inicio" class="pagina activa">
     <div class="header">
       <h1 class="title">Para mis bros del alma ✨</h1>
@@ -332,7 +346,10 @@
     </div>
   </div>
 
+  <!-- ================= PÁGINA 2: YES (CON CONTRASEÑA) ================= -->
   <div id="pagina-yes" class="pagina">
+    
+    <!-- Pantalla de Contraseña Yes -->
     <div id="lock-yes" class="lock-screen">
       <h2>🔒 Carta Privada</h2>
       <p>Esta carta es especialmente para Yes.</p>
@@ -400,69 +417,38 @@
         <p>Esto no es un adiós, mi bro. Es un "hasta pronto". Es un "nos seguimos escribiendo". Es un "aquí estoy para lo que necesites". Es un "te quiero mucho, aunque no siempre lo diga". Es un "gracias por tanto, perdón por tan poco". Es un "cuídate, que aquí tu bro te espera con los brazos abiertos". Es un "que Dios te bendiga siempre y te llene de cosas bonitas". Es un "nos vemos pronto, porque esto no se acaba aquí".</p>
         <p>Y si algún día sientes que el mundo se te viene encima, si algún día sientes que ya no puedes, si algún día sientes que necesitas un abrazo, un consejo, una palabra de aliento o simplemente a alguien que te escuche, no lo dudes ni un segundo: <span class="highlight">escríbeme, llámame, búscame</span>. Aquí voy a estar. No importa la hora, no importa el día, no importa cuánto tiempo haya pasado. Aquí estaré, porque eso es lo que hacen los bros, y porque tú te mereces tener a alguien que esté para ti siempre.</p>
         <p>Te quiere, te admira y te lleva en el corazón, siempre.</p>
+        <p>Y hay algo más que quiero pedirte, mi bro, algo que quizás nunca te he dicho con estas palabras, pero que nace del cariño tan grande que te tengo. Quiero pedirte que te cuides, que cuides mucho de ti, de tu salud y de esa vida tan bonita que tienes por delante. Y sí, también quiero pedirte que, si está en tus posibilidades, algún día consideres dejar el cigarro. No te lo digo para juzgarte, mucho menos para señalarte, porque sé que cada persona tiene sus propias batallas y que dejar algo a lo que uno está acostumbrado no siempre es sencillo. Te lo digo porque <span class="highlight">me importas, porque quiero que estés bien y porque no quisiera que algo que poco a poco puede hacerle daño a tu cuerpo termine quitándote momentos de vida que todavía te faltan por disfrutar.</span></p>
+        <p>Quiero que tengas muchísimos años por delante, que puedas cumplir cada uno de tus sueños, que conozcas lugares nuevos, que te rías hasta que te duela el estómago, que sigas haciendo esas ocurrencias tuyas que tanto te caracterizan y que tengas miles de historias bonitas que contar. Quiero que un día puedas mirar hacia atrás y sentirte orgullosa de todo lo que has vivido. Y para eso también necesito que te quieras lo suficiente como para cuidarte.</p>
+        <p>No quiero que esperes a sentirte mal para comenzar a preocuparte por ti. No esperes a que tu cuerpo te pida a gritos lo que hoy puedes empezar a regalarle: cuidado, tranquilidad y amor. Porque así como eres capaz de dar tanto por las personas que quieres, también mereces darte ese mismo cariño a ti. Y si algún día decides dar ese paso, quiero que sepas que voy a estar orgulloso de ti. No importa si cuesta, si hay tropiezos o si necesitas intentarlo más de una vez. <span class="highlight">No tienes que hacerlo todo de golpe ni tienes que demostrarle nada a nadie.</span></p>
+        <p>Y, por favor, nunca confundas mis palabras con un reclamo. Son simplemente las palabras de alguien que te quiere muchísimo y que desea verte bien. Porque si algo tengo claro es que no solamente quiero recordar los momentos bonitos que compartimos, también quiero saber que estás bien, que te estás cuidando y que sigues disfrutando de esta vida. <span class="highlight">Cuídate mucho, mi bro, que todavía nos quedan muchísimas risas, abrazos, pláticas y momentos por compartir.</span> 💙</p>
+       <p>Ojalá la vida me permita seguir coincidiendo contigo, seguir escuchando tus historias, seguir riéndome de tus ocurrencias y seguir viendo cómo consigues todo aquello que tanto deseas. Y si algún día la vida se pone difícil, recuerda que hay alguien por ahí que te quiere, que cree en ti, que desea verte triunfar y que siempre va a querer que estés bien.</p>
+<p><span class="highlight">No te me descuides, mi bro. Todavía tienes muchísima vida por delante y yo quiero que la disfrutes toda.</span> No olvides lo mucho que vales, lo importante que eres y lo bonito que es tenerte en este mundo. Gracias por haber llegado a mi vida y por convertirte en esa hermana que nunca supe que necesitaba.</p>
         <p class="signature">Con todo mi cariño,<br>Tu bro 💙🌺</p>
       </div>
 
-      
-<div class="surprise-section">
-  <button class="btn-surprise" onclick="mostrarMensaje('msgYes')">
-    🎁 Si hoy necesitas un abrazo, abre aquí, mi niña
-  </button>
+      <div class="surprise-section">
+        <button class="btn-surprise" onclick="mostrarMensaje('msgYes')">
+          🎁 Si hoy necesitas un abrazo, abre aquí, mi niña
+        </button>
 
-  <div class="hidden-message" id="msgYes">
-    <div class="hug-icon">🤗💙</div>
-
-    <h3>Un abrazo que atraviesa cualquier distancia</h3>
-
-    <p>
-      Si llegaste hasta aquí, quiero que por un momento cierres
-      tus ojitos, respires profundamente y te imagines que estoy
-      justo frente a ti, abriendo mis brazos para darte uno de
-      esos abrazos que parecen detener el tiempo.
-    </p>
-
-    <p>
-      Quiero que recuerdes que eres una persona maravillosa,
-      que tienes un corazón enorme y que vales muchísimo.
-      No permitas que un día difícil te haga olvidar lo increíble
-      que eres ni todo lo bonito que hay dentro de ti.
-    </p>
-
-    <p>
-      Y si algún día la tristeza toca tu puerta, si sientes que
-      las cosas no salen como esperabas o simplemente necesitas
-      un poquito de cariño, regresa aquí y recuerda que hay alguien
-      que desea verte sonreír, que cree en ti y que siempre tendrá
-      palabras bonitas para recordarte lo especial que eres.
-    </p>
-
-    <p>
-      Me encantaría estar ahí para abrazarte, hacerte alguna de
-      mis bromas, molestarte un poquito hasta sacarte una sonrisa
-      y recordarte que no tienes que ser fuerte todo el tiempo.
-      También está bien descansar, llorar y volver a intentarlo.
-    </p>
-
-    <p>
-      No importa qué tan complicado sea el día, nunca olvides
-      que mereces amor, paciencia, tranquilidad y muchísimas
-      cosas bonitas.
-    </p>
-
-    <div class="hug-final">
-      <span>💙🌷</span>
-      <strong>Y si hoy no tienes fuerzas para sonreír,
-      déjame recordarte por qué tu sonrisa es tan bonita.</strong>
-      <span>🌷💙</span>
+        <div class="hidden-message" id="msgYes">
+          <div class="hug-icon" style="font-size: 2rem; text-align: center; margin-bottom: 10px;">🤗💙</div>
+          <h3 style="text-align: center; margin-bottom: 15px;">Un abrazo que atraviesa cualquier distancia</h3>
+          <p>Si llegaste hasta aquí, quiero que por un momento cierres tus ojitos, respires profundamente y te imagines que estoy justo frente a ti, abriendo mis brazos para darte uno de esos abrazos que parecen detener el tiempo.</p>
+          <p>Quiero que recuerdes que eres una persona maravillosa, que tienes un corazón enorme y que vales muchísimo. No permitas que un día difícil te haga olvidar lo increíble que eres ni todo lo bonito que hay dentro de ti.</p>
+          <p>Y si algún día la tristeza toca tu puerta, si sientes que las cosas no salen como esperabas o simplemente necesitas un poquito de cariño, regresa aquí y recuerda que hay alguien que desea verte sonreír, que cree en ti y que siempre tendrá palabras bonitas para recordarte lo especial que eres.</p>
+          <p>Me encantaría estar ahí para abrazarte, hacerte alguna de mis bromas, molestarte un poquito hasta sacarte una sonrisa y recordarte que no tienes que ser fuerte todo el tiempo. También está bien descansar, llorar y volver a intentarlo.</p>
+          <p>No importa qué tan complicado sea el día, nunca olvides que mereces amor, paciencia, tranquilidad y muchísimas cosas bonitas.</p>
+          <div class="hug-final" style="text-align: center; margin: 20px 0; font-weight: bold; color: #f7c9d6;">
+            <span>💙🌷</span><br>
+            <strong>Y si hoy no tienes fuerzas para sonreír, déjame recordarte por qué tu sonrisa es tan bonita.</strong><br>
+            <span>🌷💙</span>
+          </div>
+          <p class="signature" style="text-align: right; font-style: italic; color: #f7c9d6;">Con muchísimo cariño, tu bro que siempre estará deseándote lo mejor. 🥹</p>
+        </div>
+      </div>
     </div>
-
-    <p class="signature">
-      Con muchísimo cariño, tu bro que siempre estará
-      deseándote lo mejor. 🥹
-    </p>
   </div>
-</div>
-
 
   <!-- ================= PÁGINA 3: ANNIE (CON CONTRASEÑA) ================= -->
   <div id="pagina-annie" class="pagina">
@@ -523,7 +509,7 @@
         <div class="hidden-message" id="msgAnnie">
           🌸 <strong>¡Eres una flor única y preciosa!</strong> 🌸<br><br>
           Nunca dejes que nadie te haga sentir menos. Brilla, florece y sé feliz. Aquí tienes a tu bro para siempre. 💖<br><br>
-          <span style="font-size:1.5rem;">¡Que Dios te llene de bendiciones y flores bonitas! 🌺</span>
+          <span style="font-size:1.5rem; display: block; text-align: center;">¡Que Dios te llene de bendiciones y flores bonitas! 🌺</span>
         </div>
       </div>
     </div>
@@ -537,7 +523,6 @@
 
 <script>
   // --- CONFIGURACIÓN DE CONTRASEÑAS ---
-  // Cambia el texto entre comillas por la contraseña que tú quieras.
   const PASS_YES = "yes123";
   const PASS_ANNIE = "annie123";
 
@@ -573,7 +558,7 @@
       btnYes.classList.add('active');
       document.body.classList.remove('annie-theme');
       
-      // Si ya está desbloqueada, suena la música. Si no, esperamos al desbloqueo.
+      // Si ya está desbloqueada, suena la música.
       if (document.getElementById('contenido-yes').style.display === 'block') {
         bgMusic.play();
       }
@@ -630,13 +615,11 @@
     shootingStar.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
     starsContainer.appendChild(shootingStar);
     
-    // Eliminar después de la animación
     setTimeout(() => {
       shootingStar.remove();
     }, 3000);
   }
   
-  // Generar una estrella fugaz cada 3 a 6 segundos
   setInterval(crearEstrellaFugaz, 4000);
 
   // Corazones flotantes
